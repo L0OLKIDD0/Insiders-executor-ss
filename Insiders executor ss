@@ -1,0 +1,927 @@
+local LMG2L = {}
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local LogService = game:GetService("LogService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+LMG2L["ScreenGui_1"] = Instance.new("ScreenGui")
+LMG2L["ScreenGui_1"].Parent = playerGui
+LMG2L["ScreenGui_1"].ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+LMG2L["ScreenGui_1"].ResetOnSpawn = false
+
+LMG2L["Frame_2"] = Instance.new("Frame")
+LMG2L["Frame_2"].Parent = LMG2L["ScreenGui_1"]
+LMG2L["Frame_2"].BorderSizePixel = 0
+LMG2L["Frame_2"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["Frame_2"].Size = UDim2.new(0, 718, 0, 414)
+LMG2L["Frame_2"].Position = UDim2.new(0, 30, 0, -36)
+LMG2L["Frame_2"].Active = true
+
+LMG2L["ImageLabel_3"] = Instance.new("ImageLabel")
+LMG2L["ImageLabel_3"].Parent = LMG2L["Frame_2"]
+LMG2L["ImageLabel_3"].BorderSizePixel = 0
+LMG2L["ImageLabel_3"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["ImageLabel_3"].Image = "rbxassetid://88928109585393"
+LMG2L["ImageLabel_3"].Size = UDim2.new(0, 38, 0, 34)
+LMG2L["ImageLabel_3"].BackgroundTransparency = 1
+LMG2L["ImageLabel_3"].Position = UDim2.new(0, 2, 0, 4)
+
+LMG2L["UICorner_4"] = Instance.new("UICorner")
+LMG2L["UICorner_4"].Parent = LMG2L["Frame_2"]
+
+LMG2L["TextLabel_5"] = Instance.new("TextLabel")
+LMG2L["TextLabel_5"].Parent = LMG2L["Frame_2"]
+LMG2L["TextLabel_5"].BorderSizePixel = 0
+LMG2L["TextLabel_5"].TextSize = 12
+LMG2L["TextLabel_5"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["TextLabel_5"].BackgroundTransparency = 1
+LMG2L["TextLabel_5"].Size = UDim2.new(0, 62, 0, 124)
+LMG2L["TextLabel_5"].Text = "Insiders"
+LMG2L["TextLabel_5"].Position = UDim2.new(0, 40, 0, -40)
+
+LMG2L["Frame_6"] = Instance.new("Frame")
+LMG2L["Frame_6"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_6"].BorderSizePixel = 0
+LMG2L["Frame_6"].BackgroundColor3 = Color3.fromRGB(217, 217, 217)
+LMG2L["Frame_6"].Size = UDim2.new(0, 718, 0, 30)
+LMG2L["Frame_6"].Position = UDim2.new(0, 0, 0, 38)
+LMG2L["Frame_6"].Active = true
+
+LMG2L["Frame_7"] = Instance.new("Frame")
+LMG2L["Frame_7"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_7"].BorderSizePixel = 0
+LMG2L["Frame_7"].BackgroundColor3 = Color3.fromRGB(217, 217, 217)
+LMG2L["Frame_7"].Size = UDim2.new(0, 22, 0, 372)
+LMG2L["Frame_7"].Position = UDim2.new(0, 0, 0, 42)
+
+LMG2L["UICorner_8"] = Instance.new("UICorner")
+LMG2L["UICorner_8"].Parent = LMG2L["Frame_7"]
+
+LMG2L["UIStroke_9"] = Instance.new("UIStroke")
+LMG2L["UIStroke_9"].Parent = LMG2L["Frame_2"]
+
+LMG2L["Frame_a"] = Instance.new("Frame")
+LMG2L["Frame_a"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_a"].BorderSizePixel = 0
+LMG2L["Frame_a"].BackgroundColor3 = Color3.fromRGB(74, 74, 74)
+LMG2L["Frame_a"].Size = UDim2.new(0, 4, 0, 228)
+LMG2L["Frame_a"].Position = UDim2.new(0, 22, 0, 72)
+
+LMG2L["ScrollingFrame_b"] = Instance.new("ScrollingFrame")
+LMG2L["ScrollingFrame_b"].Parent = LMG2L["Frame_2"]
+LMG2L["ScrollingFrame_b"].BorderSizePixel = 0
+LMG2L["ScrollingFrame_b"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["ScrollingFrame_b"].Size = UDim2.new(0, 396, 0, 220)
+LMG2L["ScrollingFrame_b"].Position = UDim2.new(0, 28, 0, 76)
+LMG2L["ScrollingFrame_b"].CanvasSize = UDim2.new(0, 0, 0, 0)
+LMG2L["ScrollingFrame_b"].ScrollBarThickness = 8
+LMG2L["ScrollingFrame_b"].ScrollBarImageColor3 = Color3.fromRGB(100, 100, 100)
+
+LMG2L["TextBox_b"] = Instance.new("TextBox")
+LMG2L["TextBox_b"].Parent = LMG2L["ScrollingFrame_b"]
+LMG2L["TextBox_b"].BorderSizePixel = 0
+LMG2L["TextBox_b"].BackgroundTransparency = 1
+LMG2L["TextBox_b"].Size = UDim2.new(1, -10, 0, 500)
+LMG2L["TextBox_b"].Position = UDim2.new(0, 5, 0, 0)
+LMG2L["TextBox_b"].Text = ""
+LMG2L["TextBox_b"].MultiLine = true
+LMG2L["TextBox_b"].ClearTextOnFocus = false
+LMG2L["TextBox_b"].TextXAlignment = Enum.TextXAlignment.Left
+LMG2L["TextBox_b"].TextYAlignment = Enum.TextYAlignment.Top
+LMG2L["TextBox_b"].TextEditable = true
+
+LMG2L["TextBox_b"].Changed:Connect(function(prop)
+	if prop == "Text" then
+		local lines = string.split(LMG2L["TextBox_b"].Text, "\n")
+		local height = #lines * 20
+		LMG2L["TextBox_b"].Size = UDim2.new(1, -10, 0, math.max(500, height))
+		LMG2L["ScrollingFrame_b"].CanvasSize = UDim2.new(0, 0, 0, height + 20)
+	end
+end)
+
+LMG2L["Frame_c"] = Instance.new("Frame")
+LMG2L["Frame_c"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_c"].BorderSizePixel = 0
+LMG2L["Frame_c"].BackgroundColor3 = Color3.fromRGB(245, 245, 245)
+LMG2L["Frame_c"].Size = UDim2.new(0, 20, 0, 226)
+LMG2L["Frame_c"].Position = UDim2.new(0, 426, 0, 70)
+LMG2L["Frame_c"].BorderColor3 = Color3.fromRGB(217, 217, 217)
+
+LMG2L["Frame_d"] = Instance.new("Frame")
+LMG2L["Frame_d"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_d"].BorderSizePixel = 0
+LMG2L["Frame_d"].BackgroundColor3 = Color3.fromRGB(74, 74, 74)
+LMG2L["Frame_d"].Size = UDim2.new(0, 424, 0, 4)
+LMG2L["Frame_d"].Position = UDim2.new(0, 22, 0, 68)
+
+LMG2L["Frame_e"] = Instance.new("Frame")
+LMG2L["Frame_e"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_e"].BorderSizePixel = 0
+LMG2L["Frame_e"].BackgroundColor3 = Color3.fromRGB(246, 246, 246)
+LMG2L["Frame_e"].Size = UDim2.new(0, 420, 0, 16)
+LMG2L["Frame_e"].Position = UDim2.new(0, 26, 0, 284)
+
+LMG2L["TextButton_f"] = Instance.new("TextButton")
+LMG2L["TextButton_f"].Parent = LMG2L["Frame_2"]
+LMG2L["TextButton_f"].TextStrokeTransparency = 0.8
+LMG2L["TextButton_f"].BorderSizePixel = 0
+LMG2L["TextButton_f"].TextSize = 10
+LMG2L["TextButton_f"].BackgroundColor3 = Color3.fromRGB(246, 246, 246)
+LMG2L["TextButton_f"].Size = UDim2.new(0, 78, 0, 114)
+LMG2L["TextButton_f"].Text = "EXE"
+LMG2L["TextButton_f"].Position = UDim2.new(0, 454, 0, 68)
+
+LMG2L["UICorner_10"] = Instance.new("UICorner")
+LMG2L["UICorner_10"].Parent = LMG2L["TextButton_f"]
+
+LMG2L["TextButton_11"] = Instance.new("TextButton")
+LMG2L["TextButton_11"].Parent = LMG2L["Frame_2"]
+LMG2L["TextButton_11"].TextStrokeTransparency = 0.8
+LMG2L["TextButton_11"].BorderSizePixel = 0
+LMG2L["TextButton_11"].TextSize = 10
+LMG2L["TextButton_11"].BackgroundColor3 = Color3.fromRGB(246, 246, 246)
+LMG2L["TextButton_11"].Size = UDim2.new(0, 78, 0, 114)
+LMG2L["TextButton_11"].Text = "CLEAR"
+LMG2L["TextButton_11"].Position = UDim2.new(0, 454, 0, 186)
+
+LMG2L["UICorner_12"] = Instance.new("UICorner")
+LMG2L["UICorner_12"].Parent = LMG2L["TextButton_11"]
+
+LMG2L["TextButton_13"] = Instance.new("TextButton")
+LMG2L["TextButton_13"].Parent = LMG2L["Frame_2"]
+LMG2L["TextButton_13"].TextStrokeTransparency = 0.8
+LMG2L["TextButton_13"].BorderSizePixel = 0
+LMG2L["TextButton_13"].TextSize = 15
+LMG2L["TextButton_13"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["TextButton_13"].BackgroundTransparency = 1
+LMG2L["TextButton_13"].Size = UDim2.new(0.2, 0, 0.3, 0)
+LMG2L["TextButton_13"].Text = "X"
+LMG2L["TextButton_13"].Position = UDim2.new(0, 622, 0, -44)
+
+LMG2L["TextButton_14"] = Instance.new("TextButton")
+LMG2L["TextButton_14"].Parent = LMG2L["Frame_2"]
+LMG2L["TextButton_14"].TextStrokeTransparency = 0.8
+LMG2L["TextButton_14"].BorderSizePixel = 0
+LMG2L["TextButton_14"].TextSize = 15
+LMG2L["TextButton_14"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["TextButton_14"].BackgroundTransparency = 1
+LMG2L["TextButton_14"].Size = UDim2.new(0.2, 0, 0.3, 0)
+LMG2L["TextButton_14"].Text = "[_]"
+LMG2L["TextButton_14"].Position = UDim2.new(0, 590, 0, -44)
+
+LMG2L["TextLabel_15"] = Instance.new("TextLabel")
+LMG2L["TextLabel_15"].Parent = LMG2L["Frame_2"]
+LMG2L["TextLabel_15"].TextStrokeTransparency = 0.8
+LMG2L["TextLabel_15"].BorderSizePixel = 0
+LMG2L["TextLabel_15"].TextSize = 15
+LMG2L["TextLabel_15"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["TextLabel_15"].BackgroundTransparency = 1
+LMG2L["TextLabel_15"].Size = UDim2.new(0, 144, 0, 124)
+LMG2L["TextLabel_15"].Text = "_"
+LMG2L["TextLabel_15"].Position = UDim2.new(0, 590, 0, -62)
+
+LMG2L["TextButton_16"] = Instance.new("TextButton")
+LMG2L["TextButton_16"].Parent = LMG2L["Frame_2"]
+LMG2L["TextButton_16"].TextStrokeTransparency = 0.8
+LMG2L["TextButton_16"].BorderSizePixel = 0
+LMG2L["TextButton_16"].TextSize = 15
+LMG2L["TextButton_16"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["TextButton_16"].BackgroundTransparency = 1
+LMG2L["TextButton_16"].Size = UDim2.new(0.2, 0, 0.3, 0)
+LMG2L["TextButton_16"].Text = "_"
+LMG2L["TextButton_16"].Position = UDim2.new(0, 554, 0, -52)
+
+LMG2L["ScrollingFrame_17"] = Instance.new("ScrollingFrame")
+LMG2L["ScrollingFrame_17"].Parent = LMG2L["Frame_2"]
+LMG2L["ScrollingFrame_17"].BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+LMG2L["ScrollingFrame_17"].BorderSizePixel = 0
+LMG2L["ScrollingFrame_17"].Size = UDim2.new(0, 152, 0, 336)
+LMG2L["ScrollingFrame_17"].Position = UDim2.new(0, 542, 0, 70)
+LMG2L["ScrollingFrame_17"].CanvasSize = UDim2.new(0, 0, 2, 0)
+LMG2L["ScrollingFrame_17"].ScrollBarThickness = 6
+
+LMG2L["ScrollingFrame_18"] = Instance.new("ScrollingFrame")
+LMG2L["ScrollingFrame_18"].Parent = LMG2L["Frame_2"]
+LMG2L["ScrollingFrame_18"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["ScrollingFrame_18"].Size = UDim2.new(0, 506, 0, 28)
+LMG2L["ScrollingFrame_18"].Position = UDim2.new(0, 26, 0, 378)
+LMG2L["ScrollingFrame_18"].CanvasSize = UDim2.new(0, 0, 0, 0)
+LMG2L["ScrollingFrame_18"].ScrollBarThickness = 8
+LMG2L["ScrollingFrame_18"].ScrollBarImageColor3 = Color3.fromRGB(100, 100, 100)
+
+LMG2L["TextBox_18"] = Instance.new("TextBox")
+LMG2L["TextBox_18"].Parent = LMG2L["ScrollingFrame_18"]
+LMG2L["TextBox_18"].BackgroundTransparency = 1
+LMG2L["TextBox_18"].Size = UDim2.new(1, -10, 0, 500)
+LMG2L["TextBox_18"].Position = UDim2.new(0, 5, 0, 0)
+LMG2L["TextBox_18"].Text = ""
+LMG2L["TextBox_18"].TextEditable = false
+LMG2L["TextBox_18"].TextXAlignment = Enum.TextXAlignment.Left
+LMG2L["TextBox_18"].TextYAlignment = Enum.TextYAlignment.Top
+LMG2L["TextBox_18"].MultiLine = true
+LMG2L["TextBox_18"].ClearTextOnFocus = false
+
+LMG2L["TextLabel_19"] = Instance.new("TextLabel")
+LMG2L["TextLabel_19"].Parent = LMG2L["Frame_2"]
+LMG2L["TextLabel_19"].BorderSizePixel = 0
+LMG2L["TextLabel_19"].TextSize = 20
+LMG2L["TextLabel_19"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["TextLabel_19"].BackgroundTransparency = 1
+LMG2L["TextLabel_19"].Size = UDim2.new(0, 238, 0, 28)
+LMG2L["TextLabel_19"].Text = ">"
+LMG2L["TextLabel_19"].Position = UDim2.new(0, -78, 0, 378)
+
+LMG2L["Frame_1a"] = Instance.new("Frame")
+LMG2L["Frame_1a"].Parent = LMG2L["Frame_2"]
+LMG2L["Frame_1a"].BorderSizePixel = 0
+LMG2L["Frame_1a"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LMG2L["Frame_1a"].Size = UDim2.new(0, 506, 0, 56)
+LMG2L["Frame_1a"].Position = UDim2.new(0, 24, 0, 308)
+
+LMG2L["UICorner_1b"] = Instance.new("UICorner")
+LMG2L["UICorner_1b"].Parent = LMG2L["Frame_1a"]
+
+LMG2L["UIStroke_1c"] = Instance.new("UIStroke")
+LMG2L["UIStroke_1c"].Parent = LMG2L["Frame_1a"]
+
+local mainTextBox = LMG2L["TextBox_b"]
+local outputBox = LMG2L["TextBox_18"]
+local outputScroll = LMG2L["ScrollingFrame_18"]
+
+local scripts = {
+	["1x1x1x1 message.txt"] = [[local msg = Instance.new("Message")
+msg.Text = "1x1x1x1: HAHAHA NOOBS I'M BACK"
+msg.Parent = workspace
+wait(3)
+msg.Text = "DIE NOOBS"
+wait(2)
+for _, plr in pairs(game.Players:GetPlayers()) do
+	if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+		local ex = Instance.new("Explosion")
+		ex.Position = plr.Character.HumanoidRootPart.Position
+		ex.BlastRadius = 50
+		ex.BlastPressure = 500000
+		ex.Parent = workspace
+	end
+end
+msg:Destroy()]],
+
+	["kill all.txt"] = [[for _, plr in pairs(game.Players:GetPlayers()) do
+	if plr.Character and plr.Character:FindFirstChild("Humanoid") then
+		plr.Character.Humanoid.Health = 0
+	end
+end]],
+
+	["tilt map.txt"] = [[for _, part in pairs(workspace:GetDescendants()) do
+	if part:IsA("BasePart") then
+		part.CFrame = part.CFrame * CFrame.Angles(math.rad(45), 0, math.rad(45))
+	end
+end]],
+
+	["unanchor map.txt"] = [[for _, part in pairs(workspace:GetDescendants()) do
+	if part:IsA("BasePart") then
+		part.Anchored = false
+	end
+end]],
+
+	["kick all.txt"] = [[for _, plr in pairs(game.Players:GetPlayers()) do
+	if plr ~= game.Players.LocalPlayer then
+		plr:Kick("You have been kicked")
+	end
+end]],
+
+	["delete legs all.txt"] = [[for _, plr in pairs(game.Players:GetPlayers()) do
+	if plr.Character then
+		if plr.Character:FindFirstChild("Left Leg") then plr.Character["Left Leg"]:Destroy() end
+		if plr.Character:FindFirstChild("LeftLowerLeg") then plr.Character["LeftLowerLeg"]:Destroy() end
+		if plr.Character:FindFirstChild("Right Leg") then plr.Character["Right Leg"]:Destroy() end
+		if plr.Character:FindFirstChild("RightLowerLeg") then plr.Character["RightLowerLeg"]:Destroy() end
+	end
+end]],
+
+	["shutdown.txt"] = [[game:GetService("RunService"):BindToRenderStep("", 0, function() end)
+while true do end]],
+
+	["baseplate.txt"] = [[for _, obj in pairs(workspace:GetChildren()) do
+	if obj ~= game.Players.LocalPlayer.Character then
+		obj:Destroy()
+	end
+end
+local base = Instance.new("Part")
+base.Size = Vector3.new(500, 1, 500)
+base.Position = Vector3.new(0, 0, 0)
+base.Anchored = true
+base.Color = Color3.fromRGB(150, 150, 150)
+base.Parent = workspace]],
+
+	["billboardgui.txt"] = [[local bill = Instance.new("BillboardGui")
+bill.Adornee = game.Players.LocalPlayer.Character.Head
+bill.Size = UDim2.new(0, 200, 0, 50)
+bill.StudsOffset = Vector3.new(0, 3, 0)
+bill.AlwaysOnTop = true
+bill.Parent = game.Players.LocalPlayer.Character
+
+local text = Instance.new("TextLabel")
+text.Parent = bill
+text.BackgroundTransparency = 1
+text.Size = UDim2.new(1, 0, 1, 0)
+text.Text = "c00lkidd"
+text.TextColor3 = Color3.new(1, 0, 0)
+text.TextScaled = true
+text.Font = Enum.Font.SourceSansBold]],
+
+	["L0OLKIDD0GUI.txt"] = [[--[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+--[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+--[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+--[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+-- Monstrum's Gui to Lua\n-- Version: 3.2
+
+-- Instances:
+
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local disco = Instance.new("TextButton")
+local TextLabel = Instance.new("TextLabel")
+local TextLabel_2 = Instance.new("TextLabel")
+local skybox = Instance.new("TextButton")
+local music2 = Instance.new("TextButton")
+local particlesspam = Instance.new("TextButton")
+local musicstop = Instance.new("TextButton")
+local jumpscare2 = Instance.new("TextButton")
+local decalspam = Instance.new("TextButton")
+local jumpscare1 = Instance.new("TextButton")
+local hint = Instance.new("TextButton")
+
+--Properties:
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Frame.BorderColor3 = Color3.fromRGB(179, 0, 0)
+Frame.BorderSizePixel = 5
+Frame.Position = UDim2.new(0.219354838, 0, 0.366818875, 0)
+Frame.Size = UDim2.new(0, 222, 0, 258)
+
+disco.Name = "disco"
+disco.Parent = Frame
+disco.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+disco.BorderColor3 = Color3.fromRGB(165, 3, 2)
+disco.BorderSizePixel = 3
+disco.Position = UDim2.new(0.0432040915, 0, 0.627848744, 0)
+disco.Size = UDim2.new(0, 89, 0, 24)
+disco.Font = Enum.Font.SourceSans
+disco.Text = "disco"
+disco.TextColor3 = Color3.fromRGB(255, 255, 255)
+disco.TextScaled = true
+disco.TextSize = 14.000
+disco.TextWrapped = true
+
+TextLabel.Parent = Frame
+TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundTransparency = 1.000
+TextLabel.Position = UDim2.new(0.0468465462, 0, 0.0581395365, 0)
+TextLabel.Size = UDim2.new(0, 200, 0, 30)
+TextLabel.Font = Enum.Font.SourceSans
+TextLabel.Text = "L0OLKIDDD0 gui "
+TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.TextSize = 33.000
+TextLabel.TextWrapped = true
+
+TextLabel_2.Parent = Frame
+TextLabel_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_2.BackgroundTransparency = 1.000
+TextLabel_2.Position = UDim2.new(-0.0872503072, 0, 0.151090518, 0)
+TextLabel_2.Size = UDim2.new(0, 259, 0, 35)
+TextLabel_2.Font = Enum.Font.SourceSans
+TextLabel_2.Text = "by L0OLKIDDD0 and kafana"
+TextLabel_2.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_2.TextSize = 22.000
+TextLabel_2.TextWrapped = true
+
+skybox.Name = "skybox"
+skybox.Parent = Frame
+skybox.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+skybox.BorderColor3 = Color3.fromRGB(165, 3, 2)
+skybox.BorderSizePixel = 3
+skybox.Position = UDim2.new(0.497776628, 0, 0.342052966, 0)
+skybox.Size = UDim2.new(0, 99, 0, 24)
+skybox.Font = Enum.Font.SourceSans
+skybox.Text = "skybox"
+skybox.TextColor3 = Color3.fromRGB(255, 255, 255)
+skybox.TextScaled = true
+skybox.TextSize = 14.000
+skybox.TextWrapped = true
+
+music2.Name = "music 2"
+music2.Parent = Frame
+music2.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+music2.BorderColor3 = Color3.fromRGB(165, 3, 2)
+music2.BorderSizePixel = 3
+music2.Position = UDim2.new(0.0432040915, 0, 0.751909435, 0)
+music2.Size = UDim2.new(0, 89, 0, 22)
+music2.Font = Enum.Font.SourceSans
+music2.Text = "theme"
+music2.TextColor3 = Color3.fromRGB(255, 255, 255)
+music2.TextScaled = true
+music2.TextSize = 14.000
+music2.TextWrapped = true
+
+particlesspam.Name = "particles spam"
+particlesspam.Parent = Frame
+particlesspam.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+particlesspam.BorderColor3 = Color3.fromRGB(165, 3, 2)
+particlesspam.BorderSizePixel = 3
+particlesspam.Position = UDim2.new(0.0432040915, 0, 0.863798976, 0)
+particlesspam.Size = UDim2.new(0, 200, 0, 28)
+particlesspam.Font = Enum.Font.SourceSans
+particlesspam.Text = "particles spam"
+particlesspam.TextColor3 = Color3.fromRGB(255, 255, 255)
+particlesspam.TextScaled = true
+particlesspam.TextSize = 14.000
+particlesspam.TextWrapped = true
+
+musicstop.Name = "music stop"
+musicstop.Parent = Frame
+musicstop.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+musicstop.BorderColor3 = Color3.fromRGB(165, 3, 2)
+musicstop.BorderSizePixel = 3
+musicstop.Position = UDim2.new(0.503015995, 0, 0.751909375, 0)
+musicstop.Size = UDim2.new(0, 98, 0, 22)
+musicstop.Font = Enum.Font.SourceSans
+musicstop.Text = "stop music"
+musicstop.TextColor3 = Color3.fromRGB(255, 255, 255)
+musicstop.TextScaled = true
+musicstop.TextSize = 14.000
+musicstop.TextWrapped = true
+
+jumpscare2.Name = "jumpscare 2"
+jumpscare2.Parent = Frame
+jumpscare2.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+jumpscare2.BorderColor3 = Color3.fromRGB(165, 3, 2)
+jumpscare2.BorderSizePixel = 3
+jumpscare2.Position = UDim2.new(0.502149999, 0, 0.627207756, 0)
+jumpscare2.Size = UDim2.new(0, 98, 0, 25)
+jumpscare2.Font = Enum.Font.SourceSans
+jumpscare2.Text = "L0OLKIDDD0 jumpscare"
+jumpscare2.TextColor3 = Color3.fromRGB(255, 255, 255)
+jumpscare2.TextScaled = true
+jumpscare2.TextSize = 14.000
+jumpscare2.TextWrapped = true
+
+decalspam.Name = "decal spam"
+decalspam.Parent = Frame
+decalspam.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+decalspam.BorderColor3 = Color3.fromRGB(165, 3, 2)
+decalspam.BorderSizePixel = 3
+decalspam.Position = UDim2.new(0.0423839688, 0, 0.342052966, 0)
+decalspam.Size = UDim2.new(0, 88, 0, 24)
+decalspam.Font = Enum.Font.SourceSans
+decalspam.Text = "decal spam"
+decalspam.TextColor3 = Color3.fromRGB(255, 255, 255)
+decalspam.TextScaled = true
+decalspam.TextSize = 14.000
+decalspam.TextWrapped = true
+
+jumpscare1.Name = "jumpscare 1"
+jumpscare1.Parent = Frame
+jumpscare1.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+jumpscare1.BorderColor3 = Color3.fromRGB(165, 3, 2)
+jumpscare1.BorderSizePixel = 3
+jumpscare1.Position = UDim2.new(0.497776628, 0, 0.478623748, 0)
+jumpscare1.Size = UDim2.new(0, 99, 0, 28)
+jumpscare1.Font = Enum.Font.SourceSans
+jumpscare1.Text = "kafana jumpscare"
+jumpscare1.TextColor3 = Color3.fromRGB(255, 255, 255)
+jumpscare1.TextScaled = true
+jumpscare1.TextSize = 14.000
+jumpscare1.TextWrapped = true
+
+hint.Name = "hint"
+hint.Parent = Frame
+hint.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+hint.BorderColor3 = Color3.fromRGB(165, 3, 2)
+hint.BorderSizePixel = 3
+hint.Position = UDim2.new(0.039653331, 0, 0.477504045, 0)
+hint.Size = UDim2.new(0, 89, 0, 29)
+hint.Font = Enum.Font.SourceSans
+hint.Text = "hint"
+hint.TextColor3 = Color3.fromRGB(255, 255, 255)
+hint.TextScaled = true
+hint.TextSize = 14.000
+hint.TextWrapped = true
+
+-- Scripts:
+
+local function CIORJCJ_script() -- Frame.LocalScript 
+	local script = Instance.new('LocalScript', Frame)
+
+	function dragify(Main)
+		dragToggle = nil
+		dragSpeed = 0.95 -- You can edit this.
+		dragInput = nil
+		dragStart = nil
+		dragPos = nil
+	
+		function updateInput(input)
+			Delta = input.Position - dragStart
+			Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + Delta.X, startPos.Y.Scale, startPos.Y.Offset + Delta.Y)
+			game:GetService("TweenService"):Create(Main, TweenInfo.new(.25), {Position = Position}):Play()
+		end
+	
+		Main.InputBegan:Connect(function(input)
+			if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
+				dragToggle = true
+				dragStart = input.Position
+				startPos = Main.Position
+				input.Changed:Connect(function()
+					if (input.UserInputState == Enum.UserInputState.End) then
+						dragToggle = false
+					end
+				end)
+			end
+		end)
+	
+		Main.InputChanged:Connect(function(input)
+			if (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+				dragInput = input
+			end
+		end)
+	
+		game:GetService("UserInputService").InputChanged:Connect(function(input)
+			if (input == dragInput and dragToggle) then
+				updateInput(input)
+			end
+		end)
+	end
+	
+	dragify(script.Parent)
+	
+	
+end
+coroutine.wrap(CIORJCJ_script)()
+local function JJLB_script() -- disco.Script 
+	local script = Instance.new('Script', disco)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		local Lighting = game:GetService("Lighting")
+		local ColorCorrection = Instance.new("ColorCorrectionEffect", Lighting)
+	
+		function zigzag(X) 
+			return math.acos(math.cos(X*math.pi))/math.pi
+		end
+	
+		Counter = 0
+	
+		Lighting.TimeOfDay = "12:00"
+	
+		while wait(0.1) do 
+			ColorCorrection.TintColor = Color3.fromHSV(zigzag(Counter),1,1)
+			Lighting.Ambient = Color3.fromHSV(zigzag(Counter),1,1)
+			Counter += 0.01
+		end
+	end)
+	
+end
+coroutine.wrap(JJLB_script)()
+local function HDTLA_script() -- skybox.Script 
+	local script = Instance.new('Script', skybox)
+
+	function click()
+		s = Instance.new("Sky")
+		s.Name = "Sky"
+		s.Parent = game.Lighting
+		s.SkyboxBk = "http://www.roblox.com/asset/?id=91918175264782"
+		s.SkyboxDn = "http://www.roblox.com/asset/?id=91918175264782"
+		s.SkyboxFt = "http://www.roblox.com/asset/?id=91918175264782"
+		s.SkyboxLf = "http://www.roblox.com/asset/?id=91918175264782"
+		s.SkyboxRt = "http://www.roblox.com/asset/?id=91918175264782"
+		s.SkyboxUp = "http://www.roblox.com/asset/?id=91918175264782"
+		game.Lighting.TimeOfDay = 12
+	end
+	
+	script.Parent.MouseButton1Down:connect(click)
+end
+coroutine.wrap(HDTLA_script)()
+local function HDSMI_script() -- music2.Script 
+	local script = Instance.new('Script', music2)
+
+	function onClick()
+		local L0OLKIDD0		= Instance.new("Sound")
+		L0OLKIDD0.Parent		= game:GetService("Workspace")
+		L0OLKIDD0.SoundId		= "rbxassetid://97857912230742"
+		L0OLKIDD0.Playing		= true
+		L0OLKIDD0.Looped		= true
+		L0OLKIDD0.Pitch      = 0.1
+		L0OLKIDD0.Volume		= 10
+	
+	end
+	
+	script.Parent.MouseButton1Down:connect(onClick)
+	
+end
+coroutine.wrap(HDSMI_script)()
+local function HNSKCE_script() -- particlesspam.Script 
+	local script = Instance.new('Script', particlesspam)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		for i, v in pairs(game.Players:GetChildren()) do
+			emit = Instance.new("ParticleEmitter")
+			emit.Parent = v.Character.Head
+			emit.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+			emit.VelocitySpread = 10000000000
+		end
+	end)
+end
+coroutine.wrap(HNSKCE_script)()
+local function WDHSJUS_script() -- musicstop.Script 
+	local script = Instance.new('Script', musicstop)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		for i, b in pairs(game.Workspace:GetChildren()) do
+			if b:IsA("Sound") and b.IsPlaying then
+				b:Stop()
+			end
+		end
+	end)
+end
+coroutine.wrap(WDHSJUS_script)()
+local function VCVR_script() -- jumpscare2.Script 
+	local script = Instance.new('Script', jumpscare2)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		for i,v in pairs(game.Players:GetPlayers()) do
+			if v.Name ~= me and not v.PlayerGui:FindFirstChild("Screamer") and v:FindFirstChild("PlayerGui") then
+				spawn(function()
+					local newgui = Instance.new("ScreenGui",v.PlayerGui)
+					newgui.Name = "Screamer"
+					local newimage = Instance.new("ImageLabel",newgui)
+					newimage.Image = "http://www.roblox.com/asset/?id=77433695553769"
+					newimage.Size = UDim2.new(1,1,1,1)
+					local s = Instance.new("Sound",newgui)
+					s.SoundId = "rbxassetid://613960902"
+					s.Volume = 9999999999999999999999999999999999999
+					s.Looped = true
+					s:Play()
+					print("Screamed "..v.Name)
+					while wait(9) do
+	
+						newimage.Parent:Destroy()
+	
+					end
+				end)
+			end
+		end
+	end)
+end
+coroutine.wrap(VCVR_script)()
+local function WCKQGOP_script() -- decalspam.Script 
+	local script = Instance.new('Script', decalspam)
+
+	function click()
+		function exPro(root)
+			for _, v in pairs(root:GetChildren()) do
+				if v:IsA("Decal") and v.Texture ~= "http://www.roblox.com/asset/?id=91918175264782" then
+					v.Parent = nil
+				elseif v:IsA("BasePart") then
+					v.Material = "Plastic"
+					v.Transparency = 0
+					local One = Instance.new("Decal", v)
+					local Two = Instance.new("Decal", v)
+					local Three = Instance.new("Decal", v)
+					local Four = Instance.new("Decal", v)
+					local Five = Instance.new("Decal", v)
+					local Six = Instance.new("Decal", v)
+					One.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+					Two.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+					Three.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+					Four.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+					Five.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+					Six.Texture = "http://www.roblox.com/asset/?id=91918175264782"
+					One.Face = "Front"
+					Two.Face = "Back"
+					Three.Face = "Right"
+					Four.Face = "Left"
+					Five.Face = "Top"
+					Six.Face = "Bottom"
+				end
+				exPro(v)
+			end
+		end
+		function asdf(root)
+			for _, v in pairs(root:GetChildren()) do
+				asdf(v)
+			end
+		end
+		exPro(game.Workspace)
+		asdf(game.Workspace)
+	end
+	
+	script.Parent.MouseButton1Down:connect(click)
+	
+	
+	
+end
+coroutine.wrap(WCKQGOP_script)()
+local function QLJU_script() -- jumpscare1.Script 
+	local script = Instance.new('Script', jumpscare1)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		for i,v in pairs(game.Players:GetPlayers()) do
+			if v.Name ~= me and not v.PlayerGui:FindFirstChild("Screamer") and v:FindFirstChild("PlayerGui") then
+				spawn(function()
+					local newgui = Instance.new("ScreenGui",v.PlayerGui)
+					newgui.Name = "Screamer"
+					local newimage = Instance.new("ImageLabel",newgui)
+ 				newimage.Image = "http://www.roblox.com/asset/?id=86418043768895"
+					newimage.Size = UDim2.new(1,1,1,1)
+					local s = Instance.new("Sound",newgui)
+					s.SoundId = "rbxassetid://157636218"
+					s.Volume = 9999999999999999999999999999999999999
+					s.Looped = false
+					s:Play()
+					print("Screamed "..v.Name)
+					while wait(9) do
+	
+						newimage.Parent:Destroy()
+	
+					end
+				end)
+			end
+		end
+	end)
+end
+coroutine.wrap(QLJU_script)()
+local function KFEZLAS_script() -- hint.Script 
+	local script = Instance.new('Script', hint)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		local m = Instance.new("Hint", game.workspace)
+		m.Text = "team  L0OLKIDD0 join today!"
+	end)
+end
+coroutine.wrap(KFEZLAS_script)()]],
+
+	["BillboardguiL0OLKIDD0.txt"] = [[local bill = Instance.new("BillboardGui")
+bill.Adornee = game.Players.LocalPlayer.Character.Head
+bill.Size = UDim2.new(0, 200, 0, 50)
+bill.StudsOffset = Vector3.new(0, 3, 0)
+bill.AlwaysOnTop = true
+bill.Parent = game.Players.LocalPlayer.Character
+
+local text = Instance.new("TextLabel")
+text.Parent = bill
+text.BackgroundTransparency = 1
+text.Size = UDim2.new(1, 0, 1, 0)
+text.Text = "L0OLKIDD0"
+text.TextColor3 = Color3.new(1, 0, 0)
+text.TextScaled = true
+text.Font = Enum.Font.SourceSansBold]],
+
+	["c00lgui.txt"] = [[require(133464960745567).woawsoc00l("]] .. player.Name .. [[")]],
+
+	["HappyHub SS.txt"] = [[require(135231466738957):Hload("]] .. player.Name .. [[")]],
+
+	["Sugma_v1.txt"] = [[require(11183244198):s('sugma', "]] .. player.Name .. [[")]],
+
+	["Lua hammer.txt"] = [[require(79009847013799).fun("]] .. player.Name .. [[")]]
+
+	["flowers world.txt"] = [[require(78954150273241).Flowers("]] .. player.name .. [[")]]
+
+	["kj tools.txt"] = [[require(89529616632600)("]] .. player.name .. [[", "KJ")]]
+}
+
+local buttonHeight = 24
+local padding = 4
+local yPos = 0
+
+for scriptName, code in pairs(scripts) do
+	local btn = Instance.new("TextButton")
+	btn.Parent = LMG2L["ScrollingFrame_17"]
+	btn.BackgroundColor3 = Color3.fromRGB(220, 220, 220)
+	btn.BorderSizePixel = 0
+	btn.Size = UDim2.new(1, -8, 0, buttonHeight)
+	btn.Position = UDim2.new(0, 4, 0, yPos)
+	btn.Text = scriptName
+	btn.TextSize = 12
+	btn.TextColor3 = Color3.fromRGB(0, 0, 0)
+	btn.MouseButton1Click:Connect(function()
+		mainTextBox.Text = code
+		addOutput("[LOADED] " .. scriptName)
+	end)
+	yPos = yPos + buttonHeight + padding
+end
+
+LMG2L["ScrollingFrame_17"].CanvasSize = UDim2.new(0, 0, 0, yPos)
+
+local mainFrame = LMG2L["Frame_2"]
+local dragToggle = nil
+local dragInput = nil
+local dragStart = nil
+local startPos = nil
+
+local function updateInput(input)
+	local delta = input.Position - dragStart
+	mainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+mainFrame.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragToggle = true
+		dragStart = input.Position
+		startPos = mainFrame.Position
+
+		local connection
+		connection = input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragToggle = false
+				if connection then
+					connection:Disconnect()
+				end
+			end
+		end)
+	end
+end)
+
+mainFrame.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		dragInput = input
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if dragToggle and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		if input == dragInput then
+			updateInput(input)
+		end
+	end
+end)
+
+local function addOutput(text)
+	outputBox.Text = outputBox.Text .. text .. "\n"
+	local lines = string.split(outputBox.Text, "\n")
+	local height = #lines * 18
+	outputBox.Size = UDim2.new(1, -10, 0, height)
+	outputScroll.CanvasSize = UDim2.new(0, 0, 0, height)
+	outputScroll.CanvasPosition = Vector2.new(0, height)
+end
+
+local function fireRemotes(code)
+	local success, err = pcall(function()
+		loadstring(code)()
+	end)
+	if success then
+		addOutput("[OUTPUT] Executed successfully")
+	else
+		addOutput("[ERROR] " .. tostring(err))
+	end
+
+	for _, remote in pairs(ReplicatedStorage:GetDescendants()) do
+		if remote:IsA("RemoteEvent") then
+			pcall(function()
+				remote:FireServer(code)
+			end)
+		end
+	end
+end
+
+LMG2L["TextButton_f"].MouseButton1Click:Connect(function()
+	local code = mainTextBox.Text
+	if code ~= "" then
+		fireRemotes(code)
+	end
+end)
+
+LMG2L["TextButton_11"].MouseButton1Click:Connect(function()
+	mainTextBox.Text = ""
+end)
+
+LMG2L["TextButton_13"].MouseButton1Click:Connect(function()
+	LMG2L["ScreenGui_1"]:Destroy()
+end)
+
+LogService.MessageOut:Connect(function(message, messageType)
+	local prefix = ""
+	if messageType == Enum.MessageType.MessageOutput then
+		prefix = "[PRINT] "
+	elseif messageType == Enum.MessageType.MessageWarning then
+		prefix = "[WARN] "
+	elseif messageType == Enum.MessageType.MessageError then
+		prefix = "[ERROR] "
+	end
+	addOutput(prefix .. message)
+end)
+
+return LMG2L["ScreenGui_1"]
